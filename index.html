@@ -1,0 +1,155 @@
+<!-- Vista principal: Dashboard de agenda diaria, registro rápido de pacientes/citas y estado del sistema -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetCare | Gestión de Turnos y Citas Veterinarias</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">VET</span>
+      <span>VetCare Clínica</span>
+    </a>
+    <div class="nav-actions">
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Agenda de Citas</a></li>
+        <li><a href="pacientes.html">Pacientes y Dueños</a></li>
+        <li class="dropdown">
+          <button type="button" class="dropdown-toggle" id="btn-dropdown-clinica">
+            Clínica ▾
+          </button>
+          <div class="dropdown-menu" id="menu-dropdown-clinica">
+            <a href="nosotros.html">Nosotros y Equipo</a>
+            <a href="contacto.html">Contáctanos</a>
+          </div>
+        </li>
+      </ul>
+      <button type="button" class="btn-theme" id="btn-theme-toggle">🌙 Modo Oscuro</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Control de Turnos y Agenda Médica</h1>
+      <p>Asigna citas verificando disponibilidad horaria y cupo diario por especialista.</p>
+    </header>
+
+    <!-- Indicadores rápidos -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">Citas Programadas Hoy</div>
+        <div class="kpi-value" id="kpi-citas-hoy">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Pacientes Registrados</div>
+        <div class="kpi-value" id="kpi-total-pacientes">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Cupo Máximo / Veterinario</div>
+        <div class="kpi-value">8 / día</div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- Formulario de Registro / Edición de Cita -->
+      <section class="card">
+        <h2 class="card-title" id="form-cita-titulo">Agendar Nueva Cita</h2>
+        
+        <div id="alerta-cita" class="alert" role="alert"></div>
+
+        <form id="form-cita">
+          <input type="hidden" id="cita-id" value="">
+
+          <div class="form-group">
+            <label for="cita-paciente">Paciente (Mascota - Dueño)</label>
+            <select id="cita-paciente" required>
+              <option value="">Seleccione un paciente...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cita-veterinario">Médico Veterinario</label>
+            <select id="cita-veterinario" required>
+              <option value="">Seleccione especialista...</option>
+              <option value="Dr. Juan Pérez">Dr. Juan Pérez (Medicina General)</option>
+              <option value="Dra. Laura Gómez">Dra. Laura Gómez (Cirugía y Trauma)</option>
+              <option value="Dr. Andrés Silva">Dr. Andrés Silva (Dermatología)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cita-fecha">Fecha de Atención</label>
+            <input type="date" id="cita-fecha" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cita-hora-inicio">Hora Inicio</label>
+              <input type="time" id="cita-hora-inicio" required>
+            </div>
+            <div class="form-group">
+              <label for="cita-hora-fin">Hora Fin</label>
+              <input type="time" id="cita-hora-fin" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cita-motivo">Motivo de Consulta</label>
+            <input type="text" id="cita-motivo" placeholder="Ej. Vacunación anual, control..." required>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btn-guardar-cita">Confirmar Cita</button>
+          <button type="button" class="btn btn-secondary" id="btn-cancelar-cita" style="display: none;">Cancelar Edición</button>
+        </form>
+      </section>
+
+      <!-- Tabla de Agenda Diaria -->
+      <section class="card">
+        <div class="toolbar-row">
+          <h2 class="card-title" style="border: none; margin: 0; padding: 0;">Agenda de Citas</h2>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <input type="text" id="busqueda-cita" class="search-input" placeholder="Buscar mascota o doctor...">
+            <input type="date" id="filtro-fecha" style="width: auto;">
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Horario</th>
+                <th>Paciente</th>
+                <th>Veterinario</th>
+                <th>Motivo</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-citas-body">
+              <!-- Renderizado dinámico en Fase 2 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>VetCare Clínica Veterinaria &copy; 2026</strong> — Desarrollo de Software II<br>
+      <small>Integrantes: Juan Esteban Aguirre Castañeda • Santiago Torres Rojas • Nicolle Camila Hoyos Puin</small>
+    </div>
+    <div class="health-indicator" id="system-health">
+      <span class="status-dot"></span>
+      <span>Estado del Sistema: Operativo</span>
+    </div>
+  </footer>
+
+  <script src="js/state.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!-- Directorio y edición de mascotas y dueños -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetCare | Directorio de Pacientes</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">VET</span>
+      <span>VetCare Clínica</span>
+    </a>
+    <div class="nav-actions">
+      <ul class="nav-links">
+        <li><a href="index.html">Agenda de Citas</a></li>
+        <li><a href="pacientes.html" class="active">Pacientes y Dueños</a></li>
+        <li class="dropdown">
+          <button type="button" class="dropdown-toggle" id="btn-dropdown-clinica">
+            Clínica ▾
+          </button>
+          <div class="dropdown-menu" id="menu-dropdown-clinica">
+            <a href="nosotros.html">Nosotros y Equipo</a>
+            <a href="contacto.html">Contáctanos</a>
+          </div>
+        </li>
+      </ul>
+      <button type="button" class="btn-theme" id="btn-theme-toggle">🌙 Modo Oscuro</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Directorio de Pacientes</h1>
+      <p>Registra nuevas mascotas o actualiza la información de contacto de sus dueños.</p>
+    </header>
+
+    <div class="main-grid">
+      <!-- Formulario de Registro / Edición de Paciente -->
+      <section class="card">
+        <h2 class="card-title" id="form-paciente-titulo">Registrar Paciente</h2>
+        
+        <div id="alerta-paciente" class="alert" role="alert"></div>
+
+        <form id="form-paciente">
+          <input type="hidden" id="paciente-id" value="">
+
+          <div class="form-group">
+            <label for="paciente-nombre">Nombre de la Mascota</label>
+            <input type="text" id="paciente-nombre" placeholder="Ej. Max, Luna..." required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="paciente-especie">Especie</label>
+              <select id="paciente-especie" required>
+                <option value="Canino">Canino</option>
+                <option value="Felino">Felino</option>
+                <option value="Ave">Ave</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="paciente-raza">Raza</label>
+              <input type="text" id="paciente-raza" placeholder="Ej. Labrador, Criollo">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="paciente-dueno">Nombre del Dueño / Responsable</label>
+            <input type="text" id="paciente-dueno" placeholder="Nombre completo" required>
+          </div>
+
+          <div class="form-group">
+            <label for="paciente-telefono">Teléfono de Contacto</label>
+            <input type="tel" id="paciente-telefono" placeholder="Ej. 310 555 1234" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btn-guardar-paciente">Guardar Paciente</button>
+          <button type="button" class="btn btn-secondary" id="btn-cancelar-paciente" style="display: none;">Cancelar Edición</button>
+        </form>
+      </section>
+
+      <!-- Tabla de Pacientes -->
+      <section class="card">
+        <div class="toolbar-row">
+          <h2 class="card-title" style="border: none; margin: 0; padding: 0;">Pacientes Registrados</h2>
+          <input type="text" id="busqueda-paciente" class="search-input" placeholder="Buscar mascota o dueño...">
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Mascota</th>
+                <th>Especie / Raza</th>
+                <th>Dueño</th>
+                <th>Teléfono</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-pacientes-body">
+              <!-- Renderizado dinámico en Fase 2 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>VetCare Clínica Veterinaria &copy; 2026</strong> — Desarrollo de Software II<br>
+      <small>Integrantes: Juan Esteban Aguirre Castañeda • Santiago Torres Rojas • Nicolle Camila Hoyos Puin</small>
+    </div>
+    <div class="health-indicator" id="system-health">
+      <span class="status-dot"></span>
+      <span>Estado del Sistema: Operativo</span>
+    </div>
+  </footer>
+
+  <script src="js/state.js"></script>
+</body>
+</html>

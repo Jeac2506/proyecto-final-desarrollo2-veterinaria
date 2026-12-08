@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetCare | Nosotros y Equipo Médico</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">VET</span>
+      <span>VetCare Clínica</span>
+    </a>
+    <div class="nav-actions">
+      <ul class="nav-links">
+        <li><a href="index.html">Agenda de Citas</a></li>
+        <li><a href="pacientes.html">Pacientes y Dueños</a></li>
+        <li class="dropdown">
+          <button type="button" class="dropdown-toggle active" id="btn-dropdown-clinica">
+            Clínica ▾
+          </button>
+          <div class="dropdown-menu" id="menu-dropdown-clinica">
+            <a href="nosotros.html" class="active">Nosotros y Equipo</a>
+            <a href="contacto.html">Contáctanos</a>
+          </div>
+        </li>
+      </ul>
+      <button type="button" class="btn-theme" id="btn-theme-toggle">🌙 Modo Oscuro</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Sobre VetCare Clínica Veterinaria</h1>
+      <p>Atención médica integral con gestión organizada de turnos para el bienestar de cada mascota.</p>
+    </header>
+
+    <section class="card">
+      <h2 class="card-title">Nuestra Misión y Estándar de Atención</h2>
+      <p>
+        En <strong>VetCare</strong> trabajamos bajo un modelo de agendamiento responsable: cada especialista atiende un máximo de <strong>8 pacientes por día</strong> con bloques horarios exclusivos, garantizando consultas sin afanes, cero cruces de agenda y un seguimiento clínico detallado.
+      </p>
+    </section>
+
+    <h2 style="margin-top: 2rem; font-size: 1.35rem;">Nuestros Especialistas</h2>
+    <section class="info-grid">
+      <article class="card">
+        <h3>Dr. Juan Pérez</h3>
+        <span class="vet-role">Medicina General y Preventiva</span>
+        <p>Especialista en control sano, esquemas de vacunación, desparasitación y medicina interna en caninos y felinos.</p>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">Cupo diario: 8 citas • Lun a Sáb</p>
+      </article>
+
+      <article class="card">
+        <h3>Dra. Laura Gómez</h3>
+        <span class="vet-role">Cirugía y Traumatología</span>
+        <p>Encargada de procedimientos quirúrgicos de tejidos blandos, ortopedia y seguimiento post-operatorio especializado.</p>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">Cupo diario: 6 citas • Lun a Vie</p>
+      </article>
+
+      <article class="card">
+        <h3>Dr. Andrés Silva</h3>
+        <span class="vet-role">Dermatología y Nutrición</span>
+        <p>Diagnóstico y tratamiento de alergias cutáneas, cuidado del pelaje y planes nutricionales personalizados.</p>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">Cupo diario: 8 citas • Mar a Sáb</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>VetCare Clínica Veterinaria &copy; 2026</strong> — Desarrollo de Software II<br>
+      <small>Integrantes: Juan Esteban Aguirre Castañeda • Santiago Torres Rojas • Nicolle Camila Hoyos Puin</small>
+    </div>
+    <div class="health-indicator" id="system-health">
+      <span class="status-dot"></span>
+      <span>Estado del Sistema: Operativo</span>
+    </div>
+  </footer>
+
+</body>
+</html>

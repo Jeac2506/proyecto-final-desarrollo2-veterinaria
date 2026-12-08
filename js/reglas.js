@@ -1,0 +1,1 @@
+//Lógica pura de validación de negocio: exclusividad horaria y límite diario
