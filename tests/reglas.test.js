@@ -47,6 +47,19 @@ test('datos: hora con formato inválido se rechaza', () => {
   assert.equal(R.validarDatos(cita({ horaInicio: '', horaFin: '' })).length, 2);
 });
 
+test('datos: fecha inexistente o con formato inválido se rechaza', () => {
+  for (const fecha of ['2026-02-30', '10/12/2026', '2026-13-01']) {
+    const errores = R.validarDatos(cita({ fecha }));
+    assert.equal(errores.length, 1);
+    assert.match(errores[0], /fecha de la cita no es válida/);
+  }
+});
+
+test('datos: acepta el 29 de febrero solo en años bisiestos', () => {
+  assert.deepEqual(R.validarDatos(cita({ fecha: '2024-02-29' })), []);
+  assert.equal(R.validarDatos(cita({ fecha: '2025-02-29' })).length, 1);
+});
+
 // ---------- Regla 1: cruce de horario ----------
 const existente = [cita({ id: 'CIT-A', horaInicio: '10:00', horaFin: '11:00' })];
 

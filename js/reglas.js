@@ -26,13 +26,29 @@ function citasActivas(cita, citas) {
   return citas.filter(c => c.estado === ESTADO_CONFIRMADA && c.id !== cita.id);
 }
 
+function fechaValida(fecha) {
+  if (typeof fecha !== 'string' || fecha.length !== 10) return false;
+  const coincidencia = /^(\d{4})-(\d{2})-(\d{2})$/.exec(fecha);
+  if (!coincidencia) return false;
+
+  const anio = Number(coincidencia[1]);
+  const mes = Number(coincidencia[2]);
+  const dia = Number(coincidencia[3]);
+  if (anio < 1 || mes < 1 || mes > 12) return false;
+
+  const bisiesto = anio % 4 === 0 && (anio % 100 !== 0 || anio % 400 === 0);
+  const diasPorMes = [31, bisiesto ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return dia >= 1 && dia <= diasPorMes[mes - 1];
+}
+
 /** Regla 0: datos obligatorios y horario coherente. Devuelve lista de mensajes (vacía si todo está bien). */
 function validarDatos(cita) {
   const errores = [];
   if (!cita.pacienteId) errores.push('Seleccione un paciente.');
   if (!cita.veterinario) errores.push('Seleccione un médico veterinario.');
   if (!cita.fecha) errores.push('Indique la fecha de la cita.');
-  if (!cita.motivo || !cita.motivo.trim()) errores.push('Indique el motivo de la consulta.');
+  else if (!fechaValida(cita.fecha)) errores.push('La fecha de la cita no es válida (use el formato AAAA-MM-DD).');
+  if (typeof cita.motivo !== 'string' || !cita.motivo.trim()) errores.push('Indique el motivo de la consulta.');
 
   const inicio = aMinutos(cita.horaInicio);
   const fin = aMinutos(cita.horaFin);
@@ -88,7 +104,7 @@ function validarCita(cita, citas, cupo = CUPO_MAXIMO_DIARIO) {
 }
 
 const ReglasCitas = {
-  CUPO_MAXIMO_DIARIO, aMinutos, validarDatos, buscarCruce, superaCupoDiario, validarCita
+  CUPO_MAXIMO_DIARIO, aMinutos, fechaValida, validarDatos, buscarCruce, superaCupoDiario, validarCita
 };
 
 if (typeof module !== 'undefined' && module.exports) {
