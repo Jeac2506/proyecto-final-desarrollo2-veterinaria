@@ -12,8 +12,28 @@
 * **Beneficio:** Permite ejecutar pruebas unitarias rápidas en GitHub Actions sin necesidad de levantar un navegador headless.
 * **Costo / Limitación:** Requiere mantener compatibilidad de exportación (`module.exports`) al final de los archivos JS.
 
-## 3. Identificación y Priorización de Riesgos
-1. **Riesgo 1 (Prioritario — Calidad de Datos):** Agendar citas solapadas para un mismo veterinario o superar el límite diario de 8 atenciones debido a errores humanos en recepción.
-   * *Mitigación:* Validación estricta antes de persistir en `localStorage`, mostrando mensajes de rechazo explícitos y cubriendo los casos límite con pruebas automatizadas.
-2. **Riesgo 2 (Entrega):** Subir cambios que rompan la lógica de validación por falta de revisión entre integrantes.
-   * *Mitigación:* Flujo obligatorio de ramas (`feature/*`), revisión cruzada por Pull Request y validación automática en GitHub Actions.
+## 3. Flujo de trabajo con Git: ramas por tarea y Pull Requests
+* **Problema:** Con tres integrantes editando los mismos archivos HTML/JS, es fácil pisar cambios o integrar código sin revisar.
+* **Decisión:** No trabajar directo en `main`. Cada tarea va en una rama (`feature/*`, `fix/*`, `docs/*`) y entra por Pull Request con la plantilla del repositorio y la revisión de otro integrante.
+* **Beneficio:** Historial comprensible, revisión cruzada y evidencia de la participación de cada integrante.
+* **Costo / Limitación:** Agrega fricción en cambios pequeños. Se acepta porque la revisión es un criterio del proyecto.
+
+## 4. Ejecución local sin compilación
+* **Problema:** Cualquier integrante debe poder ejecutar el producto sin instalar herramientas pesadas.
+* **Decisión:** El producto es estático: se ejecuta abriendo `index.html` en el navegador (con un servidor local opcional, ver README). No hay `build` ni credenciales.
+* **Beneficio:** Reproducible en minutos por cualquier compañero.
+* **Costo / Limitación:** Sin empaquetado todavía; el contenedor (Nginx) se prepara en la Fase 5.
+
+## 5. Decisiones de dominio por confirmar en equipo
+Estas decisiones afectan las reglas y deben quedar cerradas antes de escribir las pruebas (Fase 3):
+* **Citas contiguas:** propuesta: se permite que una cita empiece a la hora exacta en que termina otra (10:00–11:00 y 11:00–12:00 no se cruzan). Se trata cada cita como intervalo `[inicio, fin)`.
+* **Qué cuenta para el cupo diario:** propuesta: solo citas en estado `Confirmada`; una cita cancelada libera cupo.
+* **Perfil de administrador:** duda enviada a la docente. Mientras no se indique lo contrario, queda fuera del alcance.
+
+## 6. Identificación y Priorización de Riesgos
+| # | Riesgo | Tipo | Prioridad | Mitigación |
+|---|--------|------|-----------|------------|
+| 1 | Agendar citas solapadas o superar el límite diario de 8 atenciones por errores humanos en recepción. | Calidad de datos | **Alta (prioritario)** | Validación estricta antes de persistir en `localStorage`, mensajes de rechazo explícitos y pruebas automatizadas de casos límite. |
+| 2 | Subir cambios que rompan la lógica de validación por falta de revisión. | Entrega | Alta | Flujo de ramas `feature/*`, revisión cruzada por Pull Request y validación automática en GitHub Actions (Fase 4). |
+| 3 | Pérdida de datos al borrar los datos del navegador o por almacenamiento no disponible. | Calidad / operación | Media | Verificación de disponibilidad del almacenamiento (`verificarSaludAlmacenamiento`), limitación documentada y datos de ejemplo reproducibles. |
+| 4 | Reglas ambiguas (citas contiguas, citas canceladas) que generan pruebas contradictorias. | Diseño | Media | Cerrar y documentar las decisiones de la sección 5 antes de implementar. |
