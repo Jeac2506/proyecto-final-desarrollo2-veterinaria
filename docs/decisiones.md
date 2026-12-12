@@ -43,3 +43,9 @@ Las siguientes reglas ya están implementadas en `js/reglas.js` y cubiertas por 
 * **Decisión:** Implementar `js/pacientes.js` conectado a `VetState` (`localStorage`), validar la existencia del paciente antes de agendar una cita, impedir la eliminación de pacientes con citas en estado `Confirmada`, incorporar filtros combinados en la agenda (veterinario, estado y fecha) y añadir un botón de restauración controlada de datos iniciales.
 * **Beneficio:** Garantiza consistencia entre las dos entidades principales del sistema (pacientes y citas), agiliza la búsqueda diaria en recepción y permite restablecer un estado limpio en un clic para pruebas y sustentación.
 * **Costo / Limitación:** La restauración borra los registros creados manualmente en el navegador actual; por seguridad exige confirmación explícita del usuario.
+
+## 8. Automatización CI/CD, Contenedorización y Observabilidad
+* **Problema:** Se requiere garantizar de forma automática que ningún cambio rompa las reglas de negocio, generar un artefacto reproducible para entrega y diagnosticar fallos operativos sin exponer información sensible.
+* **Decisión:** Configurar un pipeline en GitHub Actions (`.github/workflows/ci.yml`) que ejecuta las 27 pruebas (`npm test`), valida la estructura, construye la imagen `Dockerfile` (`nginx:alpine` con `HEALTHCHECK`) y publica el artefacto `vetcare-web-<sha>`. En cliente, `js/observabilidad.js` monitorea la salud de `localStorage` en el footer y registra eventos técnicos sin datos personales.
+* **Beneficio:** Trazabilidad completa desde cada commit hasta el artefacto empaquetado y detección inmediata de fallos de almacenamiento o regresión de pruebas.
+* **Costo / Limitación:** El almacenamiento de artefactos en GitHub Actions tiene retención temporal (7 días) y los logs del navegador son locales a la sesión abierta.
