@@ -77,7 +77,7 @@
 
           <div class="form-group">
             <label for="paciente-telefono">Teléfono de Contacto</label>
-            <input type="tel" id="paciente-telefono" placeholder="Ej. 310 555 1234" required>
+            <input type="tel" id="paciente-telefono" placeholder="Ej. 3105551234" required>
           </div>
 
           <button type="submit" class="btn btn-primary" id="btn-guardar-paciente">Guardar Paciente</button>
@@ -89,7 +89,16 @@
       <section class="card">
         <div class="toolbar-row">
           <h2 class="card-title" style="border: none; margin: 0; padding: 0;">Pacientes Registrados</h2>
-          <input type="text" id="busqueda-paciente" class="search-input" placeholder="Buscar mascota o dueño...">
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <input type="text" id="busqueda-paciente" class="search-input" placeholder="Buscar mascota o dueño...">
+            <select id="filtro-especie" style="width: auto;">
+              <option value="">Todas las especies</option>
+              <option value="Canino">Canino</option>
+              <option value="Felino">Felino</option>
+              <option value="Ave">Ave</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
         </div>
 
         <div class="table-responsive">
@@ -103,9 +112,7 @@
                 <th>Acciones</th>
               </tr>
             </thead>
-            <tbody id="tabla-pacientes-body">
-              <!-- Renderizado dinámico en Fase 2 -->
-            </tbody>
+            <tbody id="tabla-pacientes-body"></tbody>
           </table>
         </div>
       </section>
@@ -124,5 +131,8 @@
   </footer>
 
   <script src="js/state.js"></script>
+  <script src="js/pacientes.js"></script>
+  <script src="js/observabilidad.js"></script>
+
 </body>
 </html>

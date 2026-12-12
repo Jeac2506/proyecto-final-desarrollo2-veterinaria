@@ -47,8 +47,6 @@ Si algún navegador bloquea `localStorage` al abrir el archivo directamente, se 
 python -m http.server 8080
 ```
 
-> La ejecución con Docker (Nginx) se documentará en la Fase 5.
-
 ### Datos de ejemplo y persistencia
 Al primer arranque se cargan pacientes y citas de ejemplo (`js/state.js`).
 Los cambios quedan en `localStorage` y siguen disponibles al cerrar y reabrir
@@ -56,10 +54,24 @@ el navegador. Para volver a los datos de ejemplo: DevTools → Application →
 Local Storage → borrar las claves `vetcare_*`.
 
 ## Cómo probar
-_Pendiente (Fase 3): pruebas automáticas de las reglas de negocio._
+Con Node.js 18 o superior instalado, ejecuta la suite de pruebas automatizadas (26 unitarias + 1 de integración) desde la raíz del proyecto:
+
+```bash
+npm test
+```
+tests/reglas.test.js: Valida datos obligatorios, fechas (incluidos años bisiestos), exclusividad de horarios (inicio, fin) y el límite de 8 citas confirmadas por veterinario y fecha.
+
+tests/integracion.test.js: Comprueba el flujo completo entre el almacenamiento (VetState) y las reglas de negocio (ReglasCitas), incluyendo registro de paciente, saturación de cupo y liberación tras cancelar.
 
 ## Docker
-_Pendiente (Fase 5)._
+Para construir y ejecutar la aplicación dentro de un contenedor Nginx en el puerto 8080:
+
+```bash
+docker build -t vetcare-clinica:1.0 .
+docker run -d -p 8080:80 --name vetcare-app vetcare-clinica:1.0
+```
+Luego se abre http://localhost:8080 en el navegador. El contenedor incluye un HEALTHCHECK configurado sobre index.html.
+
 
 ## Estructura del repositorio
 ```
