@@ -37,3 +37,9 @@ Las siguientes reglas ya están implementadas en `js/reglas.js` y cubiertas por 
 | 2 | Subir cambios que rompan la lógica de validación por falta de revisión. | Entrega | Alta | Flujo de ramas `feature/*`, revisión cruzada por Pull Request y validación automática en GitHub Actions (Fase 4). |
 | 3 | Pérdida de datos al borrar los datos del navegador o por almacenamiento no disponible. | Calidad / operación | Media | Verificación de disponibilidad del almacenamiento (`verificarSaludAlmacenamiento`), limitación documentada y datos de ejemplo reproducibles. |
 | 4 | Reglas ambiguas (citas contiguas, citas canceladas) que generan pruebas contradictorias. | Diseño | Media | Confirmar con el equipo las reglas implementadas y mantenerlas documentadas en la sección 5. |
+
+## 7. Integridad Referencial Paciente–Cita y Consulta Filtrada
+* **Problema:** El directorio de pacientes (`pacientes.html`) estaba sin lógica CRUD conectada a la interfaz, no se validaba si un paciente tenía citas activas antes de eliminarlo ni existía una forma rápida de reiniciar `localStorage` durante pruebas o demostraciones.
+* **Decisión:** Implementar `js/pacientes.js` conectado a `VetState` (`localStorage`), validar la existencia del paciente antes de agendar una cita, impedir la eliminación de pacientes con citas en estado `Confirmada`, incorporar filtros combinados en la agenda (veterinario, estado y fecha) y añadir un botón de restauración controlada de datos iniciales.
+* **Beneficio:** Garantiza consistencia entre las dos entidades principales del sistema (pacientes y citas), agiliza la búsqueda diaria en recepción y permite restablecer un estado limpio en un clic para pruebas y sustentación.
+* **Costo / Limitación:** La restauración borra los registros creados manualmente en el navegador actual; por seguridad exige confirmación explícita del usuario.
