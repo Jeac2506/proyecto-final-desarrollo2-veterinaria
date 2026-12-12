@@ -19,17 +19,30 @@
     const tabla = document.getElementById('tabla-citas-body');
     const busquedaInput = document.getElementById('busqueda-cita');
     const filtroFechaInput = document.getElementById('filtro-fecha');
+    const filtroVetSelect = document.getElementById('filtro-veterinario');
+    const filtroEstadoSelect = document.getElementById('filtro-estado');
+    const limpiarFiltrosBtn = document.getElementById('btn-limpiar-filtros');
+    const restaurarDatosBtn = document.getElementById('btn-restaurar-datos');
 
     const hoy = obtenerFechaHoy();
     fechaInput.value = hoy;
     filtroFechaInput.value = hoy;
 
-    VetState.getPacientes().forEach(paciente => {
-      const option = document.createElement('option');
-      option.value = paciente.id;
-      option.textContent = `${paciente.nombre} - ${paciente.dueno}`;
-      pacienteSelect.appendChild(option);
-    });
+    function cargarSelectorPacientes() {
+      const seleccionActual = pacienteSelect.value;
+      pacienteSelect.innerHTML = '<option value="">Seleccione un paciente...</option>';
+      VetState.getPacientes().forEach(paciente => {
+        const option = document.createElement('option');
+        option.value = paciente.id;
+        option.textContent = `${paciente.nombre} (${paciente.especie}) - ${paciente.dueno}`;
+        pacienteSelect.appendChild(option);
+      });
+      if (seleccionActual) {
+        pacienteSelect.value = seleccionActual;
+      }
+    }
+
+    cargarSelectorPacientes();
 
     function mostrarAlerta(mensaje, tipo) {
       alerta.textContent = mensaje;
@@ -58,8 +71,13 @@
       );
       const consulta = busquedaInput.value.trim().toLocaleLowerCase();
       const fechaFiltro = filtroFechaInput.value;
+      const vetFiltro = filtroVetSelect ? filtroVetSelect.value : '';
+      const estadoFiltro = filtroEstadoSelect ? filtroEstadoSelect.value : '';
+
       const visibles = citas.filter(cita => {
         if (fechaFiltro && cita.fecha !== fechaFiltro) return false;
+        if (vetFiltro && cita.veterinario !== vetFiltro) return false;
+        if (estadoFiltro && cita.estado !== estadoFiltro) return false;
         const paciente = nombresPacientes.get(cita.pacienteId) || '';
         const texto = `${paciente} ${cita.veterinario} ${cita.motivo}`.toLocaleLowerCase();
         return !consulta || texto.includes(consulta);
@@ -140,6 +158,11 @@
         return;
       }
 
+      if (!VetState.existePaciente(pacienteSelect.value)) {
+        mostrarAlerta('El paciente seleccionado no existe en el directorio. Regístrelo primero en Pacientes y Dueños.', 'error');
+        return;
+      }
+
       const cita = {
         id: citaExistente ? citaExistente.id : generarId(citas),
         pacienteId: pacienteSelect.value,
@@ -213,8 +236,33 @@
       ocultarAlerta();
     });
 
+    if (limpiarFiltrosBtn) {
+      limpiarFiltrosBtn.addEventListener('click', () => {
+        busquedaInput.value = '';
+        filtroFechaInput.value = '';
+        if (filtroVetSelect) filtroVetSelect.value = '';
+        if (filtroEstadoSelect) filtroEstadoSelect.value = '';
+        renderizarAgenda();
+      });
+    }
+
+    if (restaurarDatosBtn) {
+      restaurarDatosBtn.addEventListener('click', () => {
+        if (window.confirm('¿Restaurar los datos de ejemplo iniciales? Se borrarán los cambios locales actuales.')) {
+          VetState.restaurarDatosEjemplo();
+          cargarSelectorPacientes();
+          limpiarFormulario();
+          renderizarAgenda();
+          mostrarAlerta('Datos de ejemplo restaurados en localStorage.', 'success');
+        }
+      });
+    }
+
     busquedaInput.addEventListener('input', renderizarAgenda);
     filtroFechaInput.addEventListener('change', renderizarAgenda);
+    if (filtroVetSelect) filtroVetSelect.addEventListener('change', renderizarAgenda);
+    if (filtroEstadoSelect) filtroEstadoSelect.addEventListener('change', renderizarAgenda);
+
     renderizarAgenda();
   }
 })();

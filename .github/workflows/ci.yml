@@ -1,0 +1,54 @@
+name: CI - Pruebas, Control de Calidad y Empaquetado
+
+on:
+  push:
+    branches: [ main, santiago, "feature/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    name: Validar código, pruebas y artefacto
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obtener código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Ejecutar pruebas unitarias y de integración
+        run: npm test
+
+      - name: Control de calidad - Verificar integridad de archivos esenciales
+        run: |
+          test -f index.html
+          test -f pacientes.html
+          test -f css/styles.css
+          test -f js/state.js
+          test -f js/reglas.js
+          test -f js/app.js
+          test -f js/pacientes.js
+          test -f Dockerfile
+          echo "Todos los archivos esenciales están íntegros."
+
+      - name: Verificar construcción de imagen Docker
+        run: docker build -t vetcare-clinica:ci-check .
+
+      - name: Empaquetar artefacto de distribución (dist/)
+        run: |
+          mkdir -p dist
+          cp index.html pacientes.html nosotros.html contacto.html dist/
+          cp -r css js dist/
+          echo "Build commit: $GITHUB_SHA" > dist/BUILD_INFO.txt
+          echo "Build date: $(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> dist/BUILD_INFO.txt
+
+      - name: Publicar artefacto identificable
+        uses: actions/upload-artifact@v4
+        with:
+          name: vetcare-web-${{ github.sha }}
+          path: dist/
+          retention-days: 7

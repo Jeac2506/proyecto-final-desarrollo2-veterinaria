@@ -34,9 +34,14 @@
   </nav>
 
   <main class="container">
-    <header class="page-header">
-      <h1>Control de Turnos y Agenda Médica</h1>
-      <p>Asigna citas verificando disponibilidad horaria y cupo diario por especialista.</p>
+    <header class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1>Control de Turnos y Agenda Médica</h1>
+        <p>Asigna citas verificando disponibilidad horaria y cupo diario por especialista.</p>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-restaurar-datos" title="Reinicia localStorage con los datos iniciales">
+        Restaurar Datos de Ejemplo
+      </button>
     </header>
 
     <!-- Indicadores rápidos -->
@@ -110,11 +115,25 @@
 
       <!-- Tabla de Agenda Diaria -->
       <section class="card">
-        <div class="toolbar-row">
-          <h2 class="card-title" style="border: none; margin: 0; padding: 0;">Agenda de Citas</h2>
+        <div class="toolbar-row" style="flex-direction: column; align-items: stretch; gap: 0.75rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 class="card-title" style="border: none; margin: 0; padding: 0;">Agenda de Citas</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-limpiar-filtros">Ver Todas</button>
+          </div>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <input type="text" id="busqueda-cita" class="search-input" placeholder="Buscar mascota o doctor...">
+            <input type="text" id="busqueda-cita" class="search-input" placeholder="Buscar mascota, dueño o motivo..." style="flex: 1; min-width: 160px;">
             <input type="date" id="filtro-fecha" style="width: auto;">
+            <select id="filtro-veterinario" style="width: auto;">
+              <option value="">Todos los veterinarios</option>
+              <option value="Dr. Juan Pérez">Dr. Juan Pérez</option>
+              <option value="Dra. Laura Gómez">Dra. Laura Gómez</option>
+              <option value="Dr. Andrés Silva">Dr. Andrés Silva</option>
+            </select>
+            <select id="filtro-estado" style="width: auto;">
+              <option value="">Todos los estados</option>
+              <option value="Confirmada">Confirmadas</option>
+              <option value="Cancelada">Canceladas</option>
+            </select>
           </div>
         </div>
 
@@ -130,9 +149,7 @@
                 <th>Acciones</th>
               </tr>
             </thead>
-            <tbody id="tabla-citas-body">
-              <!-- Renderizado dinámico en Fase 2 -->
-            </tbody>
+            <tbody id="tabla-citas-body"></tbody>
           </table>
         </div>
       </section>
@@ -151,6 +168,7 @@
   </footer>
 
   <script src="js/state.js"></script>
+  <script src="js/observabilidad.js"></script>
   <script src="js/reglas.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -54,9 +54,19 @@ const VetState = {
     }
   },
 
+  restaurarDatosEjemplo() {
+    if (typeof localStorage === 'undefined') return;
+    localStorage.setItem(STORAGE_KEYS.PACIENTES, JSON.stringify(DATOS_INICIALES.pacientes));
+    localStorage.setItem(STORAGE_KEYS.CITAS, JSON.stringify(DATOS_INICIALES.citas));
+  },
+
   getPacientes() {
     if (typeof localStorage === 'undefined') return [...DATOS_INICIALES.pacientes];
-    return JSON.parse(localStorage.getItem(STORAGE_KEYS.PACIENTES)) || [];
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.PACIENTES)) || [];
+    } catch {
+      return [];
+    }
   },
 
   savePacientes(pacientes) {
@@ -65,15 +75,27 @@ const VetState = {
     }
   },
 
+  existePaciente(pacienteId) {
+    return this.getPacientes().some(p => p.id === pacienteId);
+  },
+
   getCitas() {
     if (typeof localStorage === 'undefined') return [...DATOS_INICIALES.citas];
-    return JSON.parse(localStorage.getItem(STORAGE_KEYS.CITAS)) || [];
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.CITAS)) || [];
+    } catch {
+      return [];
+    }
   },
 
   saveCitas(citas) {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(STORAGE_KEYS.CITAS, JSON.stringify(citas));
     }
+  },
+
+  pacienteTieneCitasActivas(pacienteId) {
+    return this.getCitas().some(c => c.pacienteId === pacienteId && c.estado === 'Confirmada');
   },
 
   verificarSaludAlmacenamiento() {
