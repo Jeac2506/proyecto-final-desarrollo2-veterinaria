@@ -24,10 +24,10 @@
 * **Beneficio:** Reproducible en minutos por cualquier compañero.
 * **Costo / Limitación:** Sin empaquetado todavía; el contenedor (Nginx) se prepara en la Fase 5.
 
-## 5. Decisiones de dominio por confirmar en equipo
-Estas decisiones afectan las reglas y deben quedar cerradas antes de escribir las pruebas (Fase 3):
-* **Citas contiguas:** propuesta: se permite que una cita empiece a la hora exacta en que termina otra (10:00–11:00 y 11:00–12:00 no se cruzan). Se trata cada cita como intervalo `[inicio, fin)`.
-* **Qué cuenta para el cupo diario:** propuesta: solo citas en estado `Confirmada`; una cita cancelada libera cupo.
+## 5. Decisiones de dominio implementadas (pendientes de confirmación)
+Las siguientes reglas ya están implementadas en `js/reglas.js` y cubiertas por pruebas. Confirmar con el equipo que reflejan lo acordado:
+* **Citas contiguas:** se permite que una cita empiece a la hora exacta en que termina otra (10:00–11:00 y 11:00–12:00 no se cruzan). Se trata cada cita como intervalo `[inicio, fin)`.
+* **Qué cuenta para el cupo diario:** solo citas en estado `Confirmada`; una cita cancelada libera cupo. El máximo es de 8 citas por veterinario y fecha.
 * **Perfil de administrador:** duda enviada a la docente. Mientras no se indique lo contrario, queda fuera del alcance.
 
 ## 6. Identificación y Priorización de Riesgos
@@ -36,4 +36,4 @@ Estas decisiones afectan las reglas y deben quedar cerradas antes de escribir la
 | 1 | Agendar citas solapadas o superar el límite diario de 8 atenciones por errores humanos en recepción. | Calidad de datos | **Alta (prioritario)** | Validación estricta antes de persistir en `localStorage`, mensajes de rechazo explícitos y pruebas automatizadas de casos límite. |
 | 2 | Subir cambios que rompan la lógica de validación por falta de revisión. | Entrega | Alta | Flujo de ramas `feature/*`, revisión cruzada por Pull Request y validación automática en GitHub Actions (Fase 4). |
 | 3 | Pérdida de datos al borrar los datos del navegador o por almacenamiento no disponible. | Calidad / operación | Media | Verificación de disponibilidad del almacenamiento (`verificarSaludAlmacenamiento`), limitación documentada y datos de ejemplo reproducibles. |
-| 4 | Reglas ambiguas (citas contiguas, citas canceladas) que generan pruebas contradictorias. | Diseño | Media | Cerrar y documentar las decisiones de la sección 5 antes de implementar. |
+| 4 | Reglas ambiguas (citas contiguas, citas canceladas) que generan pruebas contradictorias. | Diseño | Media | Confirmar con el equipo las reglas implementadas y mantenerlas documentadas en la sección 5. |

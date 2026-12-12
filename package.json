@@ -1,0 +1,10 @@
+{
+  "name": "proyecto-final-desarrollo2-veterinaria",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sistema de gestión de turnos y citas - Clínica veterinaria",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}

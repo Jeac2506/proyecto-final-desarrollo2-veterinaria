@@ -1,0 +1,2 @@
+# Normaliza los saltos de línea para evitar diffs falsos entre Windows y Linux/CI
+* text=auto eol=lf
